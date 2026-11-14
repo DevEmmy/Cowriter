@@ -29,7 +29,7 @@ async function withRetry<T>(fn: () => Promise<Response>, parse: (j: unknown) => 
 
 async function gemini(i: GenInput): Promise<string> {
   const base = process.env.GEMINI_BASE_URL || "https://generativelanguage.googleapis.com/v1beta";
-  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+  const model = process.env.GEMINI_MODEL || "gemini-3.8-flash";
   return withRetry(
     () => fetch(`${base}/models/${model}:generateContent`, {
       method: "POST",
